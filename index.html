@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人IP打造助手 - AI智能IP定位与人设打造</title>
+    <meta name="description" content="基于系统化方法论，帮助你从零开始打造强人设IP。提供IP定位梳理、人设打造、文风写作、爆款选题等全流程服务。">
+    <meta name="keywords" content="个人IP,IP定位,人设打造,内容创作,自媒体,AI助手">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35);
+            width: 100%;
+            max-width: 1400px;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 32px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .header .emoji {
+            font-size: 36px;
+        }
+        
+        .header p {
+            font-size: 17px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+        
+        .header .tagline {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px 40px;
+            background: #f8f9fa;
+            flex-wrap: wrap;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 50px;
+            font-size: 14px;
+            color: #555;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 18px;
+        }
+        
+        #coze-chat {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .footer-title {
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-text {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .tips {
+            font-size: 13px;
+            opacity: 0.8;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+            }
+            
+            .header {
+                padding: 24px 20px;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .header .emoji {
+                font-size: 28px;
+            }
+            
+            .header p {
+                font-size: 14px;
+            }
+            
+            .features {
+                padding: 15px 20px;
+                gap: 12px;
+            }
+            
+            .feature {
+                font-size: 12px;
+                padding: 8px 14px;
+            }
+            
+            .footer {
+                padding: 16px 20px;
+            }
+            
+            .footer-title {
+                font-size: 14px;
+            }
+            
+            .footer-text {
+                font-size: 13px;
+            }
+            
+            .tips {
+                font-size: 12px;
+                padding: 8px 16px;
+            }
+        }
+        
+        /* 加载动画 */
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #667eea;
+            font-size: 18px;
+            gap: 10px;
+        }
+        
+        .loading::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 3px solid #667eea;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部区域 -->
+        <div class="header">
+            <div class="header-content">
+                <h1><span class="emoji">✨</span> 个人IP打造助手</h1>
+                <p>基于系统化方法论，帮助你从零开始打造强人设IP</p>
+                <div class="tagline">🚀 让 AI 成为你最得力的 IP 打造伙伴</div>
+            </div>
+        </div>
+        
+        <!-- 功能特性 -->
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">🎯</span>
+                IP定位梳理
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🎨</span>
+                人设打造
+            </div>
+            <div class="feature">
+                <span class="feature-icon">✍️</span>
+                文风写作
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🔥</span>
+                爆款选题
+            </div>
+            <div class="feature">
+                <span class="feature-icon">💡</span>
+                智能分析
+            </div>
+        </div>
+        
+        <!-- 聊天区域 -->
+        <div id="coze-chat">
+            <div class="loading">
+                <span>正在加载智能体...</span>
+            </div>
+        </div>
+        
+        <!-- 底部提示 -->
+        <div class="footer">
+            <div class="footer-title">
+                💬 开始对话，打造你的个人IP
+            </div>
+            <div class="footer-text">
+                支持 IP 定位、人设打造、风格写作、选题推荐等功能
+            </div>
+            <div class="tips">
+                💡 提示：你可以问"帮我梳理IP定位"、"用鲁迅风格写作"等
+            </div>
+        </div>
+    </div>
+    
+    <!-- Coze WebSDK -->
+    <!-- Coze Coding 官方 WebSDK 配置 -->
+    <script src="https://lf-cdn.coze.cn/obj/unpkg/latest/coze/web-sdk/dist/js-umd/index.min.js"></script>
+    <script>
+      // Coze Coding WebSDK 初始化
+      cozeWebSDK.init({
+        projectId: '7629558815918243894',
+        // Token 刷新函数（可选）
+        refreshToken: () => Promise.resolve(''),
+      });
+
+      console.log('Coze WebSDK 初始化成功！');
+      console.log('项目 ID: 7629558815918243894');
+
+      // 隐藏加载动画
+      setTimeout(() => {
+        const loadingEl = document.querySelector('.loading');
+        if (loadingEl) {
+          loadingEl.style.display = 'none';
+        }
+      }, 3000);
+    </script>
+</body>
+</html>
